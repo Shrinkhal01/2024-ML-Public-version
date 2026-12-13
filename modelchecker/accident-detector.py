@@ -8,7 +8,7 @@ from email_sender import notify_authorities
 
 MODEL_PATH = "../saved_model/my_model.keras"
 TRAIN_DIR = "../train" # this directory is used to get the class names
-VIDEO_PATH = "/Users/shrinkhals/Downloads/accidentl.mp4"
+VIDEO_PATH = os.getenv("VIDEO_PATH", "video.mp4")
 IMG_HEIGHT = 720
 IMG_WIDTH = 1280
 

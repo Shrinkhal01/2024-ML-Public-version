@@ -6,10 +6,13 @@ from email import encoders
 import os
 
 def notify_authorities(subject, body, attachments):
-    # Email configuration
-    sender_email = "shrinkhalshrinkhal@gmail.com"  # Replace with your email
-    receiver_emails = ["privatehvro@gmail.com", "shrinkhalshrinkhal22@gmail.com", "adityabhatt78910@gmail.com", "lakshitatak1@gmail.com", "iishasharrma@gmail.com","idforextraapp@gmail.com"]
-    password = "pptsbbotjoqgwdkp"  # The password for the sender email (App Password)
+    # Email configuration comes from environment variables (see .env.example)
+    sender_email = os.getenv("SENDER_EMAIL", "")
+    password = os.getenv("EMAIL_PASSWORD", "")
+    receiver_emails = [x.strip() for x in os.getenv("RECEIVER_EMAILS", "").split(",") if x.strip()]
+    if not (sender_email and password and receiver_emails):
+        print("Email not configured (see .env.example). Skipping the alert.")
+        return
 
     # Create the email
     msg = MIMEMultipart() # this is used to create a multipart email

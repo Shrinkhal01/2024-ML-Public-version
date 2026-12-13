@@ -13,19 +13,14 @@ import smtplib
 import gradio as gr
 
 # ── Configuration via ENV variables ─────────────────────────────────────────────
-MODEL_PATH       = os.getenv("MODEL_PATH", "my_model.keras")
+MODEL_PATH       = os.getenv("MODEL_PATH", "saved_model/my_model.keras")
 TRAIN_DIR        = os.getenv("TRAIN_DIR", "train")
 SCREENSHOT_DIR   = os.getenv("SCREENSHOT_DIR", "screenshots")
 os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
-    sender_email = "shrinkhalshrinkhal@gmail.com"  # Replace with your email
-    receiver_emails = ["privatehvro@gmail.com", "shrinkhalshrinkhal22@gmail.com", "adityabhatt78910@gmail.com", "lakshitatak1@gmail.com", "iishasharrma@gmail.com","idforextraapp@gmail.com"]
-    password = "pptsbbotjoqgwdkp"  # The password for the sender email (App Password)
-
-
-SENDER_EMAIL     = os.getenv("your email")
-EMAIL_PASSWORD   = os.getenv("your email password")
-RECEIVER_EMAILS  = os.getenv("shrinkhalshrinkhal22@gmail.com","adityabhatt78910@gmail.com","lakshitatak1@gmail.com","iishasharrma@gmail.com","idforextraapp@gmail.com","").split(",")
+SENDER_EMAIL     = os.getenv("SENDER_EMAIL", "")
+EMAIL_PASSWORD   = os.getenv("EMAIL_PASSWORD", "")
+RECEIVER_EMAILS  = [e.strip() for e in os.getenv("RECEIVER_EMAILS", "").split(",") if e.strip()]
 CONFIDENCE_THRESH= float(os.getenv("CONF_THRESH", "0.85"))
 MAX_EMAILS       = int(os.getenv("MAX_EMAILS", "2"))
 # ──────────────────────────────────────────────────────────────────────────────
@@ -34,6 +29,9 @@ def get_class_names(train_dir):
     return sorted([d for d in os.listdir(train_dir) if not d.startswith('.')])
 
 def notify_authorities(subject, body, attachments):
+    if not (SENDER_EMAIL and EMAIL_PASSWORD and RECEIVER_EMAILS):
+        print("Email not configured (see .env.example). Skipping the alert.")
+        return
     msg = MIMEMultipart()
     msg["From"], msg["To"], msg["Subject"] = SENDER_EMAIL, ", ".join(RECEIVER_EMAILS), subject
     msg.attach(MIMEText(body, "plain"))
