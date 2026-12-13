@@ -3,8 +3,8 @@ from tensorflow import keras
 from tensorflow.keras import layers
 from tensorflow.keras.utils import image_dataset_from_directory
 
-img_height = 1920
-img_width = 1080
+img_height = 720
+img_width = 1280
 num_channels = 3
 num_classes = 2
 batch_size = 32
@@ -60,7 +60,7 @@ history = model.fit(
     epochs=epochs
 )
 # The model.fit function is used to train the model on the training data and validate it on the validation data.
-model.save("saved_model/my_model_16x16.keras")
+model.save("saved_model/my_model.keras")
 
 #the relu function:"f(x) = max(0, x)", meaning it outputs the input directly if it's positive else 0
 #RECTIFIED LINEAR UNIT ReLU : f(x)=max(0,x) here x is the input to the neuron
